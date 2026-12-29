@@ -164,3 +164,22 @@ body.app-menu-open{overflow:hidden}
 .rolling-quick-actions { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
 .rolling-quick-actions button { min-height:44px; flex:1 1 120px; }
 #rollingCoachSettings { margin-top:16px; }
+
+/* Personal dashboard: uses the current app theme, never changes training state. */
+.week-dashboard{display:grid;gap:16px;min-width:0}
+.wd-head,.wd-section-head,.wd-latest{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wd-head h2,.wd-head p,.wd-section-head h3,.wd-latest p{margin:0}.wd-head h2{font-size:1.55rem}.wd-head .help{margin-top:5px}
+.wd-badge{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:5px 9px}.wd-ok{color:var(--green)}.wd-warn{color:var(--yellow)}
+.wd-totals,.wd-sports,.wd-recovery{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wd-totals>div,.wd-sport,.wd-recovery-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}
+.wd-totals>div,.wd-recovery-card{display:grid;gap:3px}.wd-totals strong{font-size:clamp(1.25rem,4vw,1.8rem);line-height:1.2}.wd-totals span,.wd-recovery-card>span,.wd-sport-values span{font-size:.72rem;color:var(--muted)}
+.wd-totals small,.wd-sport small,.wd-recovery-card small,.wd-latest small{font-size:.74rem;line-height:1.4;overflow-wrap:anywhere;display:block}
+.wd-sport-name{display:flex;align-items:center;gap:7px}.wd-sport-name i{height:9px;width:9px;flex:none;border-radius:50%;background:var(--sport)}.wd-sport h3{margin:0;font-size:.95rem}
+.wd-sport-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.wd-sport-values>div{display:grid;align-content:start}.wd-sport-values strong{font-size:clamp(.85rem,2.4vw,1.08rem);white-space:normal;overflow-wrap:anywhere}
+.wd-track{height:5px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}.wd-track span{height:100%;display:block;background:var(--sport);border-radius:10px}
+.wd-section-head{padding-top:8px;border-top:1px solid var(--line)}.wd-section-head>span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.69rem}.wd-section-head i{width:9px;height:9px;border-radius:2px}.wd-legend-plan{background:#65786d}.wd-legend-done{background:var(--green)}
+.wd-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wd-day{text-align:center;display:grid;gap:3px;font-size:.7rem;min-width:0}.wd-bars{height:76px;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}.wd-bars span{display:block;width:27%;border-radius:3px 3px 0 0}.wd-plan{background:#65786d}.wd-done{background:var(--green)}.wd-done.wd-unverified{background:repeating-linear-gradient(45deg,var(--green) 0 3px,transparent 3px 6px)}
+.wd-recovery{grid-template-columns:repeat(3,minmax(0,1fr))}.wd-recovery-card{padding:10px}.wd-recovery-card strong{font-size:clamp(.9rem,2.5vw,1.25rem);overflow-wrap:anywhere}.wd-mini-bars{height:34px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:3px;margin:5px 0}.wd-mini-bars span{background:var(--green);border-radius:2px}.wd-mini-bars .wd-gap{background:var(--line)}
+.wd-latest{padding:13px;border:1px solid var(--line);border-radius:12px}.wd-latest>div{min-width:0;flex:1}.wd-latest button{width:auto}.wd-foot{font-size:.74rem;margin:0}
+@media (min-width:720px){.wd-sports{grid-template-columns:repeat(3,minmax(0,1fr))}.wd-bars{height:110px}}
+@media (max-width:380px){.wd-recovery{grid-template-columns:1fr}.wd-sports,.wd-totals{gap:7px}.wd-totals>div,.wd-sport{padding:10px}}
