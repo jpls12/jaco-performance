@@ -12515,6 +12515,7 @@ function dailyTrainingSourceLabel(date,workout){
 }
 
 function renderCurrentTodayWorkout(workout){
+  if(typeof renderWeekDashboard==="function") renderWeekDashboard();
   if(typeof renderSupportTraining==="function") renderSupportTraining();
   renderTodayWeekOverview();
 

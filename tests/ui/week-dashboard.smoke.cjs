@@ -1,0 +1,13 @@
+const {JSDOM,VirtualConsole}=require('jsdom');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+const dom=new JSDOM(html,{url:'https://jaco.test/',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
+const w=dom.window;
+w.localStorage.setItem('jaco_auto_week_replan_v1','off');
+w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){};w.HTMLCanvasElement.prototype.getContext=()=>null;w.confirm=()=>true;w.prompt=()=>null;
+w.fetch=async(url)=>({ok:url==='/api/workouts',status:url==='/api/workouts'?200:503,json:async()=>url==='/api/workouts'?{workouts:{}}:{error:'Demo: no connection'}});
+const files=[...html.matchAll(/<script src="\/([^?]+)\?/g)].map(m=>m[1]);
+w.eval(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+`\nwindow.weekDashboardSmoke={seed(){const today=todayDateString();const mon=mondayOf(today);customWorkouts[today]={date:today,type:'Run',name:'Testduurloop',durationMinutes:50,distanceKm:10,status:'planned'};syncedActivities={sample:{id:'sample',date:today,type:'Run',name:'Testduurloop',durationMinutes:50,distanceKm:10,startDateLocal:today+'T10:00:00'}};activitySyncMeta={fetchedAt:new Date().toISOString(),oldest:mon,newest:today,droppedCount:0};latestWellnessRecords=[{id:today,hrv:61,restingHR:42,sleepSecs:28800}];document.getElementById('dashboardError').textContent='';renderWeekDashboard();return JSON.stringify(customWorkouts);},plan(){return JSON.stringify(customWorkouts)}};`);
+(async()=>{await new Promise(r=>setTimeout(r,350));const d=w.document;const card=d.getElementById('weekDashboard');assert.equal(card.closest('.view').id,'today');assert.match(card.textContent,/Nog niet gesynchroniseerd/);const plan=w.weekDashboardSmoke.seed();assert.match(card.textContent,/10 km/);assert.match(card.textContent,/61 ms/);assert.match(card.textContent,/Sync actueel/);assert.equal(w.weekDashboardSmoke.plan(),plan);d.getElementById('weekDashboardLatest').click();assert.equal(d.querySelector('.view.active').id,'dashboard');assert.match(d.getElementById('activityResultsList').textContent,/Testduurloop/);assert.equal(w.weekDashboardSmoke.plan(),plan);assert.equal(errors.length,0,errors.join('\n'));console.log('PASS: dashboard mounts in Today; offline and mocked mixed data render; analysis opens; planner unchanged.');dom.window.close();})().catch(e=>{console.error(e);dom.window.close();process.exitCode=1;});

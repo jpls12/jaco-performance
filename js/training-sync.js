@@ -1557,6 +1557,7 @@ function renderActivitySyncStatus(){
   summary.innerHTML=rows.map(text=>`<div>${safe(text)}</div>`).join("");
   renderActivitySyncDiagnostics();
   if(typeof renderActivityResults==="function") renderActivityResults();
+  if(typeof renderWeekDashboard==="function") renderWeekDashboard();
 }
 
 let activitySyncInFlight=null;
